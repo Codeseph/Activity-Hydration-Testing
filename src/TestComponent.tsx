@@ -1,15 +1,14 @@
-import React, { Activity, Suspense } from "react";
+import { Activity } from "react";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { BrokenComponent } from "./BrokenComponent";
 
 export function TestComponent() {
   return (
-    // <Suspense>
+    // When `Activity` is used with `mode="hidden"` or `mode=undefined` the page freezes during hydration
     <Activity>
-      <ErrorBoundary fallback={<p>Error caught by boundary</p>}>
+      <ErrorBoundary fallback={<p>ErrorBoundary fallback content</p>}>
         <BrokenComponent />
       </ErrorBoundary>
     </Activity>
-    // </Suspense>
   );
 }

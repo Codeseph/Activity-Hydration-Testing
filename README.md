@@ -8,9 +8,5 @@ npm run dev
 
 ## The Bug
 
-A page freezes (infinite hang, no error output) when all of the following are true:
+A page freezes (infinite hang, no error output) during hydration when a component within `<Activity>` throws an error while rendering.
 
-1. `hydrateRoot` is used (not `createRoot`)
-2. The server HTML differs from what the client renders (hydration mismatch)
-3. A component throws an error during render
-4. `React.Activity` is present in the component tree
